@@ -470,3 +470,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @media (max-width: 560px) { .hero-actions .btn { flex: 1 1 100%; } }
 @media (min-width: 901px) { .top nav { flex-direction: row; } }
 @media (max-width: 560px) { .pegs li { width: 100%; max-width: 320px; margin-inline: auto; } }
+
+/* team photos, CAT and founder philosophy */
+.avatar { overflow: hidden; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pegs.team-two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 360px)); justify-content: center; gap: 24px 48px; }
+.pegs.cat-three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.cat .story-line + .story-line { margin-top: 56px; }
+.cat-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; }
+.cat-contact { font-size: 17px; color: var(--ink-soft); }
+.cat-contact b { color: var(--navy); font-family: var(--display); font-weight: 650; font-size: 20px; letter-spacing: -0.01em; }
+.philosophy { margin-top: 24px; display: grid; gap: 14px; }
+.philosophy h3 { font-size: 20px; }
+.philosophy ol { list-style: none; margin: 0; padding: 0; counter-reset: ph2; display: grid; }
+.philosophy li { counter-increment: ph2; display: grid; grid-template-columns: 36px 1fr; gap: 2px 12px; padding-block: 14px; border-top: 1px solid var(--line); }
+.philosophy li:last-child { border-bottom: 1px solid var(--line); }
+.philosophy li::before { content: counter(ph2); grid-row: span 2; font: 700 20px var(--display); color: var(--navy); }
+.philosophy b { font-weight: 600; }
+.philosophy span { color: var(--ink-soft); font-size: 16px; }

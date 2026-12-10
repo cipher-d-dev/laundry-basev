@@ -51,8 +51,7 @@ src/
 
 ## Still to fill in
 
-- Laundry Base staff and CAT member names, roles, photos and short profiles (About page, marked with square brackets)
-- Founder photo
+- Photos still to come: Olujimi Fadugba (founder section, Laundry Base team and CAT), Christopher Ola, Favor, Ademola Akinrinade and Martins Nyamah. Add each file to `public/team/` and set its `photo` in `src/data/people.js`; the founder portrait is in `src/pages/About.jsx`.
 - Office hours (Contact page)
 - The forms do not send anything yet; connect them to an email or form service once the domain and mailbox exist
 - `info@laundrybase.com` only receives mail once the domain and mailbox are set up

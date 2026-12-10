@@ -1,5 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { animateAbout } from "../lib/animations.js";
+import PeopleLine from "../components/PeopleLine.jsx";
+import { laundryBaseTeam, catTeam, CAT_PHONE } from "../data/people.js";
 
 export default function About() {
   const root = useRef(null);
@@ -102,18 +104,22 @@ export default function About() {
             <div className="founder-copy">
               <p className="chapter">Founder</p>
               <h2 id="fd-title">Olujimi Fadugba</h2>
-              <p className="role">Founder, Laundry Base</p>
-              <p className="bio">Olujimi Fadugba is an entrepreneur and business model developer whose work focuses on identifying everyday problems and building structured commercial solutions around them.</p>
-              <p className="bio">His experience covers subscription-based service models, strategic operating partnerships, technology in service delivery, and opportunities across laundry, grooming and mobility. He also established MovePass Mobility in Lagos, a subscription-based transportation company, before handing it over to its co-founders.</p>
+              <p className="role">Founder and CEO, Laundry Base</p>
+              <p className="bio">Olujimi Fadugba is a Nigerian entrepreneur, founder and venture development strategist. He identifies gaps in existing markets, designs business models around them, and builds the structures, partnerships and systems that take ideas from concept to execution.</p>
+              <p className="bio">His work spans subscription-based services, mobility, consumer convenience, technology-enabled businesses and enterprise development, with a focus on models that improve access to essential services and create opportunities for ownership. He is the originating founder of MovePass Mobility Technology Limited, a subscription-based transportation venture.</p>
               <dl className="facts">
                 <div><dt>Education</dt><dd>Bowen University, Iwo. Bachelor’s degree in Sociology, 2012</dd></div>
                 <div><dt>Founded</dt><dd>Laundry Base, 2019</dd></div>
-                <div><dt>Also built</dt><dd>MovePass Mobility, Lagos</dd></div>
+                <div><dt>Also founded</dt><dd>MovePass Mobility Technology Limited, as originating founder</dd></div>
               </dl>
-              <blockquote className="principle">
-                <p>“Build a service that solves a real problem. Develop a system that can grow. Create opportunities for others to participate in that growth.”</p>
-                <footer>The founder’s principle</footer>
-              </blockquote>
+              <div className="philosophy">
+                <h3>His entrepreneurial philosophy</h3>
+                <ol>
+                  <li><b>Think beyond the obvious</b><span>Recognise opportunities in everyday challenges and question conventional ways of delivering products and services.</span></li>
+                  <li><b>Build beyond the idea</b><span>Develop the commercial model, operations, partnerships and systems that turn an idea into a working enterprise.</span></li>
+                  <li><b>Create value beyond profit</b><span>Build businesses that earn sustainably while improving access to services, creating opportunities and contributing to economic development.</span></li>
+                </ol>
+              </div>
             </div>
           </div>
         </section>
@@ -124,36 +130,22 @@ export default function About() {
               <p className="chapter">Our team</p>
               <h2 id="tm-title">The people behind Laundry Base.</h2>
             </div>
-            <div className="story-line">
-              <svg className="rope2" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path className="rope" d="M0 8 Q500 40 1000 8" /></svg>
-              <ul className="pegs team-pegs">
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>Olujimi Fadugba</b><span className="role">Founder</span><span className="bio">Founded Laundry Base in 2019 at Bowen University, Iwo.</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>[Staff member name]</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>[Staff member name]</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>[Staff member name]</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-              </ul>
-            </div>
-            <p className="team-note">[Staff names, roles, photos and profiles to be supplied by Laundry Base.]</p>
+            <PeopleLine people={laundryBaseTeam} className="team-two" />
           </div>
         </section>
 
         {/* CAT */}
         <section className="team cat" id="cat" aria-labelledby="cat-title">
           <div className="wrap">
-            <div style={{display: "grid", gap: "20px"}}>
-              <p className="chapter">Powered by</p>
-              <h2 id="cat-title">Creation Analyst Team (CAT).</h2>
+            <div className="cat-head">
+              <div style={{display: "grid", gap: "20px"}}>
+                <p className="chapter">Powered by</p>
+                <h2 id="cat-title">Creation Analyst Team (CAT).</h2>
+              </div>
+              <p className="cat-contact">Contact CAT: <b>{CAT_PHONE}</b></p>
             </div>
-            <div className="story-line">
-              <svg className="rope2" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path className="rope" d="M0 8 Q500 40 1000 8" /></svg>
-              <ul className="pegs team-pegs">
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>[Name]</b><span className="role">Business Development Manager (BDM)</span><span className="bio">[Short profile]</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>Zacchaeus Ola Christopher</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>Demola [Surname]</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-                <li><svg width="16" height="42" viewBox="0 0 24 64" aria-hidden="true"><use href="#g-peg" /></svg><div className="card"><div className="avatar" role="img" aria-label="Photo placeholder"><svg width="40%" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="44" r="22" className="c-fill c-line" /><path className="c-fill c-line" d="M18 118 C20 86 38 72 60 72 C82 72 100 86 102 118 Z" /></svg></div><b>Favor [Surname]</b><span className="role">[Role]</span><span className="bio">[Short profile]</span></div></li>
-              </ul>
-            </div>
-            <p className="team-note">[Photos and profiles to be supplied.]</p>
+            <PeopleLine people={catTeam.slice(0, 3)} className="cat-three" />
+            <PeopleLine people={catTeam.slice(3)} className="cat-three" />
           </div>
         </section>
         {/* 8: camps */}
